@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MNI Analysis Partners | Field Staff ID Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-mark">MNI <span>Analysis Partners</span></div>
+    <p>Field Staff Identification Card Generator</p>
+  </header>
+
+  <main class="page">
+    <section class="form-panel">
+      <h1>Create your ID card</h1>
+      <p class="intro">Enter the details exactly as they should appear on your field staff ID card.</p>
+
+      <label for="fullName">Full name</label>
+      <input id="fullName" type="text" placeholder="Enter full name" autocomplete="name">
+
+      <label for="designation">Designation</label>
+      <select id="designation">
+        <option value="">Select designation</option>
+        <option>Enumerator</option>
+        <option>Supervisor</option>
+        <option>Ass. State Lead</option>
+        <option>State Lead</option>
+      </select>
+
+      <label for="state">State of assignment</label>
+      <select id="state">
+        <option value="">Select state</option>
+        <option>Adamawa</option>
+        <option>Bauchi</option>
+        <option>Nasarawa</option>
+        <option>Taraba</option>
+      </select>
+
+      <label for="photo">Passport photograph</label>
+      <input id="photo" type="file" accept="image/*">
+      <p class="hint">Choose a photograph, or use your device camera below. Your image is processed in this browser and is not uploaded to a server.</p>
+
+      <div class="camera-panel">
+        <div class="camera-actions">
+          <button type="button" id="startCamera" class="secondary">Open camera</button>
+          <button type="button" id="capturePhoto" class="primary" disabled>Take photograph</button>
+          <button type="button" id="switchCamera" class="secondary" disabled>Switch front / back camera</button>
+          <button type="button" id="stopCamera" class="plain" disabled>Close camera</button>
+        </div>
+        <video id="cameraPreview" autoplay playsinline muted hidden></video>
+        <canvas id="cameraCanvas" hidden></canvas>
+        <p class="camera-hint">Your browser will ask for permission to use the camera. Camera access requires HTTPS or localhost.</p>
+      </div>
+
+      <div class="actions">
+        <button id="downloadPdf" class="primary">Download front + back PDF</button>
+        <button id="downloadFront" class="secondary">Download front JPG</button>
+        <button id="downloadBack" class="secondary">Download back JPG</button>
+        <button id="reset" class="plain">Reset form</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <p class="notice">Use this generator only with MNI Analysis Partners' authorisation. Official issuance and use of the organisation's logo and authorised signature must be approved by MNI.</p>
+    </section>
+
+    <section class="preview-panel">
+      <div class="preview-heading">
+        <div><h2>Live preview</h2><p>Front and back of the ID card</p></div>
+        <span class="preview-tag">PREVIEW</span>
+      </div>
+
+      <div class="cards">
+        <div class="card-wrap">
+          <h3>FRONT</h3>
+          <article id="frontCard" class="id-card front-card">
+            <div class="top-swoosh"></div>
+            <img class="logo" src="assets/mni-logo.png" alt="MNI Analysis Partners logo">
+            <div class="portrait-frame">
+              <img id="photoPreview" alt="Staff passport photograph" hidden>
+              <span id="photoPlaceholder">PASSPORT<br>PHOTOGRAPH</span>
+            </div>
+            <div class="staff-name" id="namePreview">FULL NAME</div>
+            <div class="staff-role" id="rolePreview">Enumerator / Supervisor / State Coord.</div>
+            <div class="temporary-assignment">Temporary Assignment</div>
+            <div class="bottom-swoosh"></div>
+          </article>
+        </div>
+
+        <div class="card-wrap">
+          <h3>BACK</h3>
+          <article id="backCard" class="id-card back-card">
+            <p class="certification">This is to certify that the bearer whose name and photograph appear on the reverse side of this ID card is a Field Staff of</p>
+            <div class="organisation">MNI Analysis Partners</div>
+            <p class="survey">under the Post Event Coverage Survey on the Distribution of Vitamin-A Supplement till 3rd of January 2027 in</p>
+            <div class="state-line"><span id="statePreview">[Name of State]</span> State</div>
+            <p class="contact-label">If found, please contact:</p>
+            <p class="contact">0803 636 2063 or <a href="mailto:babazaks@mni-ap.com">babazaks@mni-ap.com</a></p>
+            <img class="signature" src="assets/authorised-signature.png" alt="Authorised signature">
+            <div class="signature-line"></div>
+            <div class="signature-caption">Authorised Signature</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© MNI Analysis Partners · Field Staff ID Card Generator</footer>
+  <script src="script.js"></script>
+</body>
+</html>
